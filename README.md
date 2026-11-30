@@ -4,6 +4,20 @@
 100 episodes, one run, through the production Basira API. **This is not the best score in the paper**: MD-flat reaches 0.42 and the
 in-context baseline 0.41 (both with the same answering model). Every answer, every judge verdict and the adapter are published here.
 
+## In short: the memory recalled the facts, the answering model got them wrong
+
+On the two dependency tasks, **Cascade and Absence, Basira's recall returned every fact needed to answer in all 259 of the 259 questions that were answered
+wrongly.** The wrong answers came from the answering model, `gpt-4.1-mini` (a 2025 model, imposed by the test for every system), which did not connect the
+recalled facts: it did not apply the dependency rule after a change, and it did not say "I don't know" when something no longer existed. The test's own
+authors show that this model scores only 0.70 overall even when it is handed nothing but the right facts, with no memory system at all.
+
+To be exact about the rest, so that nothing here is overstated:
+
+- **Deletion (0.16):** the model repeats a value the user asked to forget, but the fault is also ours: our adapter does not apply "forget this" requests, so the old
+  value is still recalled alongside the request (details below).
+- **Aggregation (0.29) and Tracking (0.75):** 39 of the 96 wrong answers come from items the recall did not return. Those are recall gaps on our side.
+- **Exact recall: 1.00.** Basira found every exact value asked for.
+
 ![Overall](assets/meme-results.png)
 
 ## Result
