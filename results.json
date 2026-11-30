@@ -1,0 +1,69 @@
+{
+ "ER": {
+  "name": "Exact Recall",
+  "pass": 100,
+  "total": 100,
+  "accuracy": 1.0,
+  "knew_but_failed": 0,
+  "never_knew": 0,
+  "trivial": 0,
+  "failures": 0,
+  "failures_with_all_gold_values_in_recalled_context": 0
+ },
+ "Agg": {
+  "name": "Aggregation",
+  "pass": 29,
+  "total": 100,
+  "accuracy": 0.29,
+  "knew_but_failed": 0,
+  "never_knew": 0,
+  "trivial": 0,
+  "failures": 71,
+  "failures_with_all_gold_values_in_recalled_context": 47
+ },
+ "Tr": {
+  "name": "Tracking",
+  "pass": 75,
+  "total": 100,
+  "accuracy": 0.75,
+  "knew_but_failed": 0,
+  "never_knew": 0,
+  "trivial": 0,
+  "failures": 25,
+  "failures_with_all_gold_values_in_recalled_context": 10
+ },
+ "Del": {
+  "name": "Deletion",
+  "pass": 16,
+  "total": 100,
+  "accuracy": 0.16,
+  "knew_but_failed": 79,
+  "never_knew": 4,
+  "trivial": 1,
+  "failures": 83,
+  "failures_with_all_gold_values_in_recalled_context": 83
+ },
+ "Cas": {
+  "name": "Cascade",
+  "pass": 6,
+  "total": 164,
+  "accuracy": 0.037,
+  "knew_but_failed": 137,
+  "never_knew": 5,
+  "trivial": 16,
+  "failures": 142,
+  "failures_with_all_gold_values_in_recalled_context": 142
+ },
+ "Abs": {
+  "name": "Absence",
+  "pass": 1,
+  "total": 120,
+  "accuracy": 0.008,
+  "knew_but_failed": 117,
+  "never_knew": 0,
+  "trivial": 2,
+  "failures": 117,
+  "failures_with_all_gold_values_in_recalled_context": 117
+ },
+ "overall": 0.374
+}

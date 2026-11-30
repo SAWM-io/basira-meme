@@ -1,0 +1,21 @@
+--- /tmp/meme/code/eval/run_agent.py	2026-11-30 16:02:28
++++ /Users/luqman/Documents/3xai/output/banc-meme-20261130/MEME/code/eval/run_agent.py	2026-11-30 17:03:40
+@@ -70,6 +70,9 @@
+     elif agent_type == "dense":
+         from agents.dense_memory import DenseMemory
+         return DenseMemory(model=model, api_key=api_key, internal_model=internal_model, **kwargs)
++    elif agent_type == "basira":
++        from agents.basira_memory import BasiraMemory
++        return BasiraMemory(model=model, api_key=api_key, internal_model=internal_model)
+     else:
+         raise ValueError(f"Unknown agent type: {agent_type}")
+ 
+@@ -322,7 +325,7 @@
+     parser.add_argument("-o", "--output_dir", type=str, default="agent_outputs",
+                         help="Output directory (default: agent_outputs/)")
+     parser.add_argument("--agent-type", type=str, default="md_file",
+-                        choices=["md_file", "karpathy", "mem0", "graphiti", "bm25", "dense"],
++                        choices=["md_file", "karpathy", "mem0", "graphiti", "bm25", "dense", "basira"],
+                         help="Agent type (default: md_file)")
+     parser.add_argument("--model", type=str, default="gpt-4.1-mini",
+                         help="Model for agent LLM (default: gpt-4.1-mini, matches paper main run)")
