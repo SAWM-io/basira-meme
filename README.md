@@ -8,6 +8,8 @@ in-context baseline 0.41 (both with the same answering model). Every answer, eve
 
 In a paired pilot run on 2 December 2026, write-time cascade reached **0.519** on the same eight personal-life episodes that scored **0.396** with deep recall and **0.458** with the earlier declared-facts SDK. All three used `gpt-4.1-mini` as the reader and `gpt-4o` as the judge, with the MEME prompts and scoring rules used in this repository. The development episodes were `pl_001` through `pl_004` and `pl_007` through `pl_010`.
 
+![MEME pilot overall scores. Development 39.6%, 45.8%, and 51.9%. Held-out validation 37.5% and 41.5%.](assets/meme-pilot-results.png)
+
 | Task | Deep recall | Earlier declared-facts SDK | Write-time cascade |
 |---|---:|---:|---:|
 | Exact recall | 8/8 | 8/8 | 8/8 |
@@ -19,6 +21,8 @@ In a paired pilot run on 2 December 2026, write-time cascade reached **0.519** o
 | **Mean of six tasks** | **0.396** | **0.458** | **0.519** |
 
 On eight held-out episodes (`pl_011` through `pl_018`), write-time cascade scored **0.415** versus **0.375** for deep recall. Cascade improved from **0/11 to 4/11**, and Absence stayed at **0/9**. This configuration has been evaluated on the two eight-episode cohorts above. The published 100-episode score remains **0.37**. An Opus reader would be a separate benchmark configuration.
+
+![MEME pilot scores by task. In development, Cascade rises from 0/11 to 4/11 and Absence from 0/8 to 1/8. In validation, Cascade reaches 4/11 and Absence stays at 0/9.](assets/meme-pilot-by-task.png)
 
 ## In short: the memory recalled the facts, the answering model got them wrong
 
@@ -34,7 +38,7 @@ To be exact about the rest, so that nothing here is overstated:
 - **Aggregation (0.29) and Tracking (0.75):** 39 of the 96 wrong answers come from items the recall did not return. Those are recall gaps on our side.
 - **Exact recall: 1.00.** Basira found every exact value asked for.
 
-![Overall](assets/meme-results.png)
+![Overall scores from the original 100-episode run and paper baselines](assets/meme-results.png)
 
 ## Result
 
@@ -48,7 +52,7 @@ To be exact about the rest, so that nothing here is overstated:
 | Absence | 0.01 | 0.06 | 0.03 | 0.00 | 0.00 |
 | **Overall (mean of six)** | **0.37** | **0.42** | 0.41 | 0.28 | 0.25 |
 
-![By task](assets/meme-by-task.png)
+![Per-task scores from the original 100-episode run and paper baselines](assets/meme-by-task.png)
 
 The paper's figures are its Table 2, run by its own authors on their setup. Ours is a single self-run. **This is not a ranking.**
 
@@ -110,7 +114,8 @@ What this shows, and what it does not:
 | `answers/answers-and-verdicts.tar.gz` | full judge files per episode (answers, recalled context, verdicts) |
 | `adapter/` | the adapter and the patch that registers it in MEME's runner |
 | `scripts/aggregate.py` | recomputes the table from the judge files (no model call) |
-| `charts/chart.py` | generator of the charts |
+| `charts/chart.py` | generator of the original 100-episode charts |
+| `charts/follow_up.py` | generator of the follow-up pilot charts (Matplotlib) |
 
 Re-check: `tar xzf answers/answers-and-verdicts.tar.gz` then `python3 scripts/aggregate.py memejudge`.
 MEME code is MIT and its dataset CC BY 4.0; the dataset is not republished here. This repository: MIT.

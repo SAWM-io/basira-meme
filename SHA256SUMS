@@ -1,13 +1,16 @@
 9612719364ecd7dc3d39280eca48cb638df819bf019b2fa7647a07dd5cf19395  ./LICENSE
-cc3a02b61b87eceec719534adc204e10eea6daef20ea9fa9dedf7ce0a39e2d7b  ./README.md
+16a62caff78ce1ed440eea23a50f00434ce4308a8a4e5708f19a1bc3602bbb9d  ./README.md
 d215b2d5b172db254dcbd68b78a3b4752aa82cff040feac0f1b350b6a14f44d0  ./adapter/basira_memory.py
 74416241b652c3d6839ff61325c326716a60918b68bbfd3b57200bc40fe70d19  ./adapter/run_agent.py.patch
 c36bdc78a0a7786d084318f49504bf45df9939319d20a688d3005db8e39f7be4  ./answers/answers-and-verdicts.tar.gz
 21af43f23a5158a9030970a07dc6eb212b6e179cfca40bd4bbb7a495be541e1d  ./answers/answers-compact.jsonl
 ee0ad83f4de5c89eaf6b41704d0565de2f1bb971de41792c9debecf7d2b2ac8e  ./assets/meme-by-task.png
 0c64e442cb6abc03fc0f8ddcbd0e8a10003af85da0c4b341473295dc5eb0f6f7  ./assets/meme-card.png
+e75ccc285b39feb4a2ca8d9f8f458a8737ade1b0d0fa8bc96fa66f082fdeb2f9  ./assets/meme-pilot-by-task.png
+3043cd5db0e7304bb5a8491dd52a9b8d221f7f105445bd5649df1b82d6a43938  ./assets/meme-pilot-results.png
 58a716530db2e2608949a9cbb6cec744affba950185e920e1c3c90efbc5264af  ./assets/meme-results.png
 5818cc62aab032c1432039065a3d1beb2fb874c94d6a4e5f91633a6265bd4280  ./charts/chart.py
+291a060d6ba829964d260ff24dde08155a99059e503865412cd7ca28ac59e7b1  ./charts/follow_up.py
 9d058fd606f66b86bb69a36a6d6a8f8ae178374d27f8754eab76f1b04cb4e012  ./charts/sawm-flower.svg
 4ef0b2a6bdfc1819588499f652850b4d49f2db76925182aba86fe4732916d621  ./results.json
 5a33c913156d24a6c6e811937d016bab28589fc4a6db858c84a1390b8c1e4bf3  ./scripts/aggregate.py
