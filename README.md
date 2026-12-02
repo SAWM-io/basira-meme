@@ -4,6 +4,22 @@
 100 episodes, one run, through the production Basira API. **This is not the best score in the paper**: MD-flat reaches 0.42 and the
 in-context baseline 0.41 (both with the same answering model). Every answer, every judge verdict and the adapter are published here.
 
+## Follow-up pilot (8 episodes)
+
+In a paired pilot run on 2 December 2026, write-time cascade reached **0.519** on the same eight personal-life episodes that scored **0.396** with deep recall and **0.458** with the earlier declared-facts SDK. All three used `gpt-4.1-mini` as the reader and `gpt-4o` as the judge, with the MEME prompts and scoring rules used in this repository. The development episodes were `pl_001` through `pl_004` and `pl_007` through `pl_010`.
+
+| Task | Deep recall | Earlier declared-facts SDK | Write-time cascade |
+|---|---:|---:|---:|
+| Exact recall | 8/8 | 8/8 | 8/8 |
+| Aggregation | 5/8 | 6/8 | 5/8 |
+| Tracking | 6/8 | 5/8 | 5/8 |
+| Deletion | 0/8 | 3/8 | 3/8 |
+| **Cascade** | **0/11** | **0/11** | **4/11** |
+| **Absence** | **0/8** | **0/8** | **1/8** |
+| **Mean of six tasks** | **0.396** | **0.458** | **0.519** |
+
+On eight held-out episodes (`pl_011` through `pl_018`), write-time cascade scored **0.415** versus **0.375** for deep recall. Cascade improved from **0/11 to 4/11**, and Absence stayed at **0/9**. This configuration has been evaluated on the two eight-episode cohorts above. The published 100-episode score remains **0.37**. An Opus reader would be a separate benchmark configuration.
+
 ## In short: the memory recalled the facts, the answering model got them wrong
 
 On the two dependency tasks, **Cascade and Absence, Basira's recall returned every fact needed to answer in all 259 of the 259 questions that were answered
@@ -82,7 +98,7 @@ What this shows, and what it does not:
 ## Limits
 
 - Self-run by SAWM & Basira, not independently verified.
-- One run, one answering model. A stronger answering model, a deletion-aware adapter or a deeper recall are separate configurations that we have not run.
+- The 100-episode result uses one run and one answering model. The follow-up above covers two small cohorts.
 - Basira entities created for this run belong to a benchmark space and are not purged.
 
 ## Files
