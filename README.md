@@ -1,8 +1,6 @@
 # SAWM & Basira Liquid Memory on MEME
 
-**0.37** overall on [MEME](https://github.com/wagmi97/MEME) (Multi-entity & Evolving Memory Evaluation, [arXiv 2605.12477](https://arxiv.org/abs/2605.12477)):
-100 episodes, one run, through the production Basira API. **This is not the best score in the paper**: MD-flat reaches 0.42 and the
-in-context baseline 0.41 (both with the same answering model). Every answer, every judge verdict and the adapter are published here.
+[MEME](https://github.com/wagmi97/MEME) measures how agents recall and update evolving information across entities. [Benchmark paper](https://arxiv.org/abs/2605.12477)
 
 ## Follow-up pilot (8 episodes)
 
@@ -24,7 +22,11 @@ On eight held-out episodes (`pl_011` through `pl_018`), write-time cascade score
 
 ![MEME pilot scores by task. In development, Cascade rises from 0/11 to 4/11 and Absence from 0/8 to 1/8. In validation, Cascade reaches 4/11 and Absence stays at 0/9.](assets/meme-pilot-by-task.png)
 
-## In short: the memory recalled the facts, the answering model got them wrong
+## Original run (100 episodes)
+
+SAWM & Basira scored **0.37** on one run through the production Basira API. In the paper, MD-flat reaches 0.42 and the in-context baseline reaches 0.41 with the same answering model. Every answer, judge verdict and the adapter for this run are published here.
+
+### In short: the memory recalled the facts, the answering model got them wrong
 
 On the two dependency tasks, **Cascade and Absence, Basira's recall returned every fact needed to answer in all 259 of the 259 questions that were answered
 wrongly.** The wrong answers came from the answering model, `gpt-4.1-mini` (a 2025 model, imposed by the test for every system), which did not connect the
@@ -38,9 +40,7 @@ To be exact about the rest, so that nothing here is overstated:
 - **Aggregation (0.29) and Tracking (0.75):** 39 of the 96 wrong answers come from items the recall did not return. Those are recall gaps on our side.
 - **Exact recall: 1.00.** Basira found every exact value asked for.
 
-![Overall scores from the original 100-episode run and paper baselines](assets/meme-results.png)
-
-## Result
+### Result
 
 | Task | SAWM & Basira | MD-flat (paper, best) | In-context (paper) | Mem0 (paper) | BM25 (paper) |
 |---|---:|---:|---:|---:|---:|
@@ -52,7 +52,7 @@ To be exact about the rest, so that nothing here is overstated:
 | Absence | 0.01 | 0.06 | 0.03 | 0.00 | 0.00 |
 | **Overall (mean of six)** | **0.37** | **0.42** | 0.41 | 0.28 | 0.25 |
 
-![Per-task scores from the original 100-episode run and paper baselines](assets/meme-by-task.png)
+[Original overall chart](assets/meme-results.png) · [Original per-task chart](assets/meme-by-task.png)
 
 The paper's figures are its Table 2, run by its own authors on their setup. Ours is a single self-run. **This is not a ranking.**
 
