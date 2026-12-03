@@ -6,7 +6,7 @@
 
 In a paired pilot run on 2 December 2026, write-time cascade reached **0.519** on the same eight personal-life episodes that scored **0.396** with deep recall and **0.458** with the earlier declared-facts SDK. All three used `gpt-4.1-mini` as the reader and `gpt-4o` as the judge, with the MEME prompts and scoring rules used in this repository. The development episodes were `pl_001` through `pl_004` and `pl_007` through `pl_010`.
 
-![MEME pilot overall scores. Development 39.6%, 45.8%, and 51.9%. Held-out validation 37.5% and 41.5%.](assets/meme-pilot-results.png)
+![MEME, mean of six tasks. SAWM & Basira with a Claude Opus 5.5 reader on the write-time cascade contexts: 90.2% (8 development episodes, separate configuration). With the imposed gpt-4.1-mini reader: 51.9% (development), 41.5% (held-out), 37.0% (original 100-episode run). Paper references: Opus 4.7 given only the right facts 91.0%, gpt-4.1-mini given only the right facts 70.0%, MD-flat 42.0%.](assets/meme-pilot-results.png)
 
 | Task | Deep recall | Earlier declared-facts SDK | Write-time cascade |
 |---|---:|---:|---:|
@@ -20,7 +20,7 @@ In a paired pilot run on 2 December 2026, write-time cascade reached **0.519** o
 
 On eight held-out episodes (`pl_011` through `pl_018`), write-time cascade scored **0.415** versus **0.375** for deep recall. Cascade improved from **0/11 to 4/11**, and Absence stayed at **0/9**. This configuration has been evaluated on the two eight-episode cohorts above. The published 100-episode score remains **0.37**. An Opus reader would be a separate benchmark configuration.
 
-![MEME pilot scores by task. In development, Cascade rises from 0/11 to 4/11 and Absence from 0/8 to 1/8. In validation, Cascade reaches 4/11 and Absence stays at 0/9.](assets/meme-pilot-by-task.png)
+![MEME by task on 8 development episodes. Cascade: 0/11 deep recall, 0/11 earlier SDK, 4/11 write-time cascade, 10/11 with a Claude Opus 5.5 reader. Absence: 0/8, 0/8, 1/8, 8/8. Deletion: 0/8, 3/8, 3/8, 7/8.](assets/meme-pilot-by-task.png)
 
 ## Same memory, stronger reader (separate configuration)
 
