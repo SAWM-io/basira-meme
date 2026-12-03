@@ -22,6 +22,30 @@ On eight held-out episodes (`pl_011` through `pl_018`), write-time cascade score
 
 ![MEME pilot scores by task. In development, Cascade rises from 0/11 to 4/11 and Absence from 0/8 to 1/8. In validation, Cascade reaches 4/11 and Absence stays at 0/9.](assets/meme-pilot-by-task.png)
 
+## Same memory, stronger reader (separate configuration)
+
+On 3 December 2026 we re-read the exact contexts of the write-time cascade run on the same eight development episodes, with **Claude Opus 5.5** as the reader instead of `gpt-4.1-mini`. The memory, the recalled contexts, the MEME unified prompt and the `gpt-4o` judge are unchanged: only the reader changed. MEME fixes `gpt-4.1-mini` as the reader for every system, so **this is a separate configuration, not comparable to the paper's Table 2.**
+
+| Task | Write-time cascade, `gpt-4.1-mini` reader | Same contexts, Claude Opus 5.5 reader |
+|---|---:|---:|
+| Exact recall | 8/8 | 8/8 |
+| Aggregation | 5/8 | 8/8 |
+| Tracking | 5/8 | 5/8 |
+| Deletion | 3/8 | 7/8 |
+| **Cascade** | **4/11** | **10/11** |
+| **Absence** | **1/8** | **8/8** |
+| **Mean of six tasks** | **0.519** | **0.902** |
+
+What this shows: on these episodes the memory returned what was needed, and a stronger reader used it. For reference, the paper reports 0.91 for Claude Opus 4.7 when it is handed only the right facts, with no memory system at all (Table 20).
+
+Limits, stated plainly:
+
+- **Development episodes** (`pl_001`–`pl_004`, `pl_007`–`pl_010`): the declared-facts SDK was tuned on them. The held-out episodes have not yet been read with this reader.
+- One run, self-evaluated. The reader answered blind (agents that could read only the prompt files, never the expected answers).
+- **3 of 86 answers are missing**: the model provider's safety filter stopped the reader on health-related episodes (`pl_007` before-question 4, `pl_008` after-questions 1 and 2). They are counted as wrong.
+
+Every answer and verdict: [`answers/opus-reader-development.jsonl`](answers/opus-reader-development.jsonl).
+
 ## Original run (100 episodes)
 
 SAWM & Basira scored **0.37** on one run through the production Basira API. In the paper, MD-flat reaches 0.42 and the in-context baseline reaches 0.41 with the same answering model. Every answer, judge verdict and the adapter for this run are published here.
